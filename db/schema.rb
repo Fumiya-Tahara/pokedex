@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_22_000003) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_22_000004) do
   create_table "pokemon_types", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.bigint "pokemon_id", null: false
@@ -24,8 +24,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_22_000003) do
 
   create_table "pokemons", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.text "flavor_text"
+    t.string "genus"
     t.decimal "height", precision: 5, scale: 1, null: false
+    t.string "image_url"
     t.string "name", null: false
+    t.string "name_en"
     t.integer "national_number", null: false
     t.datetime "updated_at", null: false
     t.decimal "weight", precision: 7, scale: 1, null: false
