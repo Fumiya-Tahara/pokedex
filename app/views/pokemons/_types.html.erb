@@ -1,0 +1,5 @@
+<span class="types">
+  <% types_in_slot_order(pokemon).each do |type| %>
+    <span class="type" data-type="<%= type.name %>"><%= type.name %></span>
+  <% end %>
+</span>

@@ -1,10 +1,218 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f5f7;
+  color: #222;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  background: #d93a32;
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+
+.site-header__title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.site-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* 検索フォーム */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.search-form input,
+.search-form select {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+}
+
+.search-form input[type="search"] {
+  flex: 1 1 14rem;
+}
+
+.search-form input[type="submit"] {
+  background: #222;
+  border-color: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+.empty {
+  padding: 3rem 0;
+  text-align: center;
+}
+
+/* 一覧 */
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pokemon-card__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 0.75rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+  text-decoration: none;
+}
+
+.pokemon-card__link:hover,
+.pokemon-card__link:focus-visible {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 18%);
+}
+
+.pokemon-card__number {
+  color: #777;
+  font-size: 0.8rem;
+}
+
+.pokemon-card__name {
+  font-weight: bold;
+}
+
+.pokemon-image {
+  width: 100%;
+  max-width: 8rem;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.pokemon-image--missing {
+  display: grid;
+  place-items: center;
+  background: #eee;
+  border-radius: 8px;
+  color: #777;
+  font-size: 0.8rem;
+}
+
+/* タイプ */
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.type {
+  --type-color: #666;
+  background: var(--type-color);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 50%);
+}
+
+.type[data-type="ノーマル"] { --type-color: #8a8a70; }
+.type[data-type="ほのお"] { --type-color: #e8742c; }
+.type[data-type="みず"] { --type-color: #4f83e0; }
+.type[data-type="でんき"] { --type-color: #d9ac00; }
+.type[data-type="くさ"] { --type-color: #5fa93c; }
+.type[data-type="こおり"] { --type-color: #5fb8b8; }
+.type[data-type="かくとう"] { --type-color: #b52f27; }
+.type[data-type="どく"] { --type-color: #94409a; }
+.type[data-type="じめん"] { --type-color: #c29b45; }
+.type[data-type="ひこう"] { --type-color: #8b7ad6; }
+.type[data-type="エスパー"] { --type-color: #e54c7d; }
+.type[data-type="むし"] { --type-color: #8e9e1c; }
+.type[data-type="いわ"] { --type-color: #a38c35; }
+.type[data-type="ゴースト"] { --type-color: #64508c; }
+.type[data-type="ドラゴン"] { --type-color: #6335e0; }
+.type[data-type="あく"] { --type-color: #5f4d40; }
+.type[data-type="はがね"] { --type-color: #8d8da8; }
+.type[data-type="フェアリー"] { --type-color: #d9779a; }
+
+/* 詳細 */
+.pokemon-detail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+.pokemon-detail .pokemon-image {
+  max-width: 20rem;
+}
+
+.pokemon-detail__body {
+  flex: 1 1 18rem;
+}
+
+.pokemon-detail__body p,
+.pokemon-detail__name {
+  margin: 0 0 0.5rem;
+}
+
+.pokemon-detail__number,
+.pokemon-detail__sub {
+  color: #777;
+}
+
+.pokemon-detail .types {
+  justify-content: flex-start;
+}
+
+.pokemon-detail__stats {
+  display: flex;
+  gap: 2rem;
+}
+
+.pokemon-detail__stats dt {
+  color: #777;
+  font-size: 0.8rem;
+}
+
+.pokemon-detail__stats dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pager__next {
+  margin-left: auto;
+}
