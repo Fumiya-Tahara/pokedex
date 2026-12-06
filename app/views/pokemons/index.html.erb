@@ -1,0 +1,11 @@
+<%= render "pokemons/search_form" %>
+
+<% if @pokemons.any? %>
+  <ul class="pokemon-grid">
+    <%= render partial: "pokemons/card", collection: @pokemons, as: :pokemon %>
+  </ul>
+<% elsif filtering? %>
+  <p class="empty">条件に一致するポケモンはいません。</p>
+<% else %>
+  <p class="empty">ポケモンが登録されていません。</p>
+<% end %>

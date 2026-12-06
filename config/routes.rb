@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
-  root "application#index"
+  root "pokemons#index"
+  resources :pokemons, only: :show, param: :national_number, constraints: { national_number: /\d+/ }
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

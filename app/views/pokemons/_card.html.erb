@@ -1,0 +1,8 @@
+<li class="pokemon-card">
+  <%= link_to pokemon_path(pokemon.national_number), class: "pokemon-card__link" do %>
+    <%= render "pokemons/image", pokemon: pokemon, loading: "lazy" %>
+    <span class="pokemon-card__number"><%= pokemon_number(pokemon) %></span>
+    <span class="pokemon-card__name"><%= pokemon.name %></span>
+    <%= render "pokemons/types", pokemon: pokemon %>
+  <% end %>
+</li>

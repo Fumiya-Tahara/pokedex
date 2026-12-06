@@ -1,0 +1,8 @@
+<%= form_with url: root_path, method: :get, class: "search-form" do |form| %>
+  <%= form.search_field :q, value: @keyword, placeholder: "なまえ(日本語 / English)", aria: { label: "なまえで検索" } %>
+  <%= form.select :type, options_from_collection_for_select(@types, :id, :name, @type_id.to_i), { include_blank: "すべてのタイプ" }, aria: { label: "タイプで絞り込み" } %>
+  <%= form.submit "検索", name: nil %>
+  <% if filtering? %>
+    <%= link_to "クリア", root_path, class: "search-form__clear" %>
+  <% end %>
+<% end %>

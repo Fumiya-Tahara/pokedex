@@ -1,0 +1,5 @@
+<% if pokemon.image_url.present? %>
+  <%= image_tag pokemon.image_url, alt: pokemon.name, class: "pokemon-image", loading: local_assigns[:loading] %>
+<% else %>
+  <span class="pokemon-image pokemon-image--missing">No Image</span>
+<% end %>

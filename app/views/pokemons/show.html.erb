@@ -1,0 +1,34 @@
+<% content_for :title, "#{@pokemon.name} | ポケモン図鑑" %>
+
+<article class="pokemon-detail">
+  <%= render "pokemons/image", pokemon: @pokemon %>
+
+  <div class="pokemon-detail__body">
+    <p class="pokemon-detail__number"><%= pokemon_number(@pokemon) %></p>
+    <h1 class="pokemon-detail__name"><%= @pokemon.name %></h1>
+    <p class="pokemon-detail__sub"><%= [ @pokemon.name_en, @pokemon.genus ].compact_blank.join(" / ") %></p>
+    <%= render "pokemons/types", pokemon: @pokemon %>
+
+    <dl class="pokemon-detail__stats">
+      <div>
+        <dt>高さ</dt>
+        <dd><%= number_with_precision(@pokemon.height, precision: 1) %> m</dd>
+      </div>
+      <div>
+        <dt>重さ</dt>
+        <dd><%= number_with_precision(@pokemon.weight, precision: 1) %> kg</dd>
+      </div>
+    </dl>
+
+    <p class="pokemon-detail__flavor"><%= @pokemon.flavor_text %></p>
+  </div>
+</article>
+
+<nav class="pager" aria-label="前後のポケモン">
+  <% if @previous_pokemon %>
+    <%= link_to "← #{pokemon_number(@previous_pokemon)} #{@previous_pokemon.name}", pokemon_path(@previous_pokemon.national_number), rel: "prev", class: "pager__prev" %>
+  <% end %>
+  <% if @next_pokemon %>
+    <%= link_to "#{pokemon_number(@next_pokemon)} #{@next_pokemon.name} →", pokemon_path(@next_pokemon.national_number), rel: "next", class: "pager__next" %>
+  <% end %>
+</nav>
